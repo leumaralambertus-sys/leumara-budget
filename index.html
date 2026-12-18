@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Leumara Family Budget</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082A20">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leumara Budget">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html, body { margin:0; height:100%; background:#082A20; color:#F8F4E6; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  #bingkai { position:fixed; inset:0; width:100%; height:100%; border:0; background:#082A20; }
+  #muat { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; background:#082A20; z-index:2; transition:opacity .4s; text-align:center; padding:24px; }
+  #muat img { width:132px; height:132px; border-radius:28px; box-shadow:0 18px 34px -14px rgba(0,0,0,.9),0 0 38px -8px rgba(226,160,45,.35); }
+  #muat.selesai { opacity:0; pointer-events:none; }
+  .titik { display:inline-block; width:8px; height:8px; margin:0 3px; border-radius:50%; background:#E0A12D; animation:kedip 1s infinite; }
+  .titik:nth-child(2){animation-delay:.2s} .titik:nth-child(3){animation-delay:.4s}
+  @keyframes kedip { 0%,100%{opacity:.25} 50%{opacity:1} }
+  #pesan { max-width:320px; line-height:1.5; font-size:15px; color:#A5BDB1; }
+  #pesan a, .tombol { display:inline-block; margin-top:12px; padding:13px 22px; border-radius:14px; background:linear-gradient(145deg,#F5CB68,#E0A12D 55%,#B07514); color:#1A1203; font-weight:800; text-decoration:none; border:0; font-size:15px; }
+</style>
+</head>
+<body>
+<div id="muat">
+  <img src="icon-192.png" alt="Leumara Family Budget">
+  <div id="titik"><span class="titik"></span><span class="titik"></span><span class="titik"></span></div>
+  <div id="pesan"></div>
+</div>
+<iframe id="bingkai" title="Leumara Family Budget" allow="clipboard-write"></iframe>
+<script>
+  /* >>> GANTI baris di bawah dengan link /exec dari Apps Script (Terapkan > Kelola penerapan > Aplikasi web). <<< */
+  var ALAMAT_APLIKASI = 'https://script.google.com/macros/s/AKfycbzJPYh0rdZg8Faw59z26xGk5ttucLbyGdJKjhxRfT-bdwMq-BJwCY7RrUtIiseeuq0/exec';
+
+  var pesan = document.getElementById('pesan'), muat = document.getElementById('muat'), fr = document.getElementById('bingkai');
+  function galat(teks, tautan) {
+    document.getElementById('titik').style.display = 'none';
+    pesan.innerHTML = teks + (tautan ? '<br><a href="' + tautan + '">Buka langsung</a>' : '');
+  }
+  if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(ALAMAT_APLIKASI)) {
+    galat('Alamat aplikasi belum diisi. Buka file index.html di GitHub, lalu ganti tulisan https://script.google.com/macros/s/AKfycbzJPYh0rdZg8Faw59z26xGk5ttucLbyGdJKjhxRfT-bdwMq-BJwCY7RrUtIiseeuq0/exec dengan link /exec dari Apps Script.');
+    fr.style.display = 'none';
+  } else {
+    var terbuka = false;
+    fr.addEventListener('load', function () { terbuka = true; muat.classList.add('selesai'); });
+    fr.src = ALAMAT_APLIKASI;
+    setTimeout(function () { if (!terbuka) galat('Aplikasi belum terbuka. Pastikan ada sinyal internet.<br>Kalau tetap kosong, buka lewat tombol di bawah.', ALAMAT_APLIKASI); }, 15000);
+  }
+  if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
+</body>
+</html>
