@@ -1,6 +1,6 @@
 /* Service worker sederhana: menyimpan kerangka halaman agar aplikasi bisa dibuka cepat dan bisa diinstal. */
-var NAMA = 'leumara-budget-v7';
-var BERKAS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+var NAMA = 'leumara-budget-v8';
+var BERKAS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo-utuh-192.png', './logo-utuh-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(NAMA).then(function (c) { return c.addAll(BERKAS); }));
   self.skipWaiting();

@@ -1,15 +1,16 @@
 LEUMARA FAMILY BUDGET - APLIKASI YANG BISA DIINSTAL (GitHub Pages)
 
-Isi paket (8 file, semua ditaruh di folder paling atas repository):
+Isi paket (10 file, semua ditaruh di folder paling atas repository):
   index.html, manifest.webmanifest, sw.js,
-  icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png, BACA_DULU.txt
+  icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png,
+  logo-utuh-192.png, logo-utuh-512.png (logo utuh untuk layar pembuka), BACA_DULU.txt
 
 LANGKAH (bisa dari HP Android, pakai Chrome):
 1. Apps Script: ganti Kode.gs dengan versi terbaru, lalu Terapkan > Kelola penerapan > pensil > Versi baru > Terapkan.
    (Versi terbaru menambahkan izin agar aplikasi boleh tampil di dalam halaman GitHub.)
 2. (Link /exec sudah ada di dalam index.html.)
 3. Buka github.com > tanda + > New repository. Nama: leumara-budget. Pilih Public. Create repository.
-4. Add file > Upload files. Pilih kedelapan file dari paket ini. Commit changes.
+4. Add file > Upload files. Pilih kesepuluh file dari paket ini. Commit changes.
 5. (Sudah dikerjakan) Link /exec sudah terisi di index.html. Tidak perlu mengedit apa pun.
 6. Settings > Pages > Source: Deploy from a branch > Branch: main, folder / (root) > Save.
    Tunggu 1-2 menit. Alamatnya: https://NAMA-GITHUB-ANDA.github.io/leumara-budget/
@@ -18,5 +19,5 @@ LANGKAH (bisa dari HP Android, pakai Chrome):
 
 CATATAN:
 - Data tetap di Google Sheets Anda. GitHub hanya menyimpan halaman pembungkus, tidak menyimpan angka keuangan.
-- Jangan masukkan PIN, foto, atau data keluarga ke GitHub. Repository public hanya berisi 8 file di atas.
+- Jangan masukkan PIN, foto, atau data keluarga ke GitHub. Repository public hanya berisi 10 file di atas.
 - Jika ada perubahan aplikasi (Apps Script), cukup deploy versi baru lewat Kelola penerapan > Versi baru (JANGAN buat penerapan baru), agar link /exec tetap sama.
